@@ -8,9 +8,13 @@ The basic concept of the authorization / ACL :
 - Rulesets are stored as compiled javascript functions under an unique id (owned by the group) and can be referenced by multiple access grants.
 A ruleset is defined in a specific rules language (under development):  
 <code> RULESET_  
+
 ~F store.name[string]; store.id[string]; > result.acl[string]:= 'decline'; > result.rule[number]:= 0"  
+
 @ store.name :: 'articles'; group.name :: 'authors','members'; operation :: 'read','write' => result.acl := 'allow'; result.rule := 1"  
+
 @ store.name :: 'articles'; group.name :: 'guests'; operation :: 'read' => result.acl := 'allow'; result.rule := 2"  
+
 _RULESET   
 </code>
 
