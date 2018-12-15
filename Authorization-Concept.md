@@ -11,6 +11,6 @@ A ruleset is defined in a specific rules language (under development):
 <code> ~F store.name[string]; store.id[string]; > result.acl[string]:= 'decline'; > result.rule[number]:= 0"  </code>  
 <code> @ store.name :: 'articles'; group.name :: 'authors','members'; operation :: 'read','write' => result.acl := 'allow'; result.rule := 1"  </code>  
 <code> @ store.name :: 'articles'; group.name :: 'guests'; operation :: 'read' => result.acl := 'allow'; result.rule := 2"  </code>  
-<code> _RULESET   </code>
+<code> _RULESET   </code>  
 The ruleset function is called for each single ressource in combination with the groups the user is member of and which has granted access to the owner group of the ressource.
 
