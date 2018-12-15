@@ -7,14 +7,10 @@ The basic concept of the authorization / ACL :
 - The ACL is a set of rules which can allow access based on the attributes of the given objects in the call: store, ressource, group, operation, environment. The attributes of the store and the ressource depends on the type and implementation of the store - e.g. JSON representation of ressources of a file store can have the attribute path, filetype and so on - as an example: { ressource: { path: "/documents/outgoing/invoices/90000345 2018-12-15", filetype: "pdf" } }. For native JSON stores the whole ressource can be passed to the ACL check and all attributes can be accessed in the ruleset. The group has only two attributes - id and name. The ruleset is executed for each group the user is member of and which has access to the owner group of the ressource. The operation is also dependent of the store and can be a simple string { operation: "write" } but also a complex JSON object. 
 - Rulesets are stored as compiled javascript functions under an unique id (owned by the group) and can be referenced by multiple access grants.
 A ruleset is defined in a specific rules language (under development):  
-<code> RULESET_  
+<code> RULESET_  </code>
+<code> ~F store.name[string]; store.id[string]; > result.acl[string]:= 'decline'; > result.rule[number]:= 0"  </code>
+<code> @ store.name :: 'articles'; group.name :: 'authors','members'; operation :: 'read','write' => result.acl := 'allow'; result.rule := 1"  </code>
+<code> @ store.name :: 'articles'; group.name :: 'guests'; operation :: 'read' => result.acl := 'allow'; result.rule := 2"  </code>
+<code> _RULESET   </code>
 
-~F store.name[string]; store.id[string]; > result.acl[string]:= 'decline'; > result.rule[number]:= 0"  
-
-@ store.name :: 'articles'; group.name :: 'authors','members'; operation :: 'read','write' => result.acl := 'allow'; result.rule := 1"  
-
-@ store.name :: 'articles'; group.name :: 'guests'; operation :: 'read' => result.acl := 'allow'; result.rule := 2"  
-
-_RULESET   
-</code>
 
