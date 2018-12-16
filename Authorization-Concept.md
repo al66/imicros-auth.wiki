@@ -8,7 +8,7 @@ The basic concept of the authorization / ACL :
 - Rulesets are stored as compiled javascript functions under an unique id (owned by the group) and can be referenced by multiple access grants.
 A ruleset is defined in a specific rules language (refer to imicros-rules-compiler - still under development):  
 <code> ~F store.name[string]; store.id[string]; > result.acl[string]:= 'decline'; > result.rule[number]:= 0"  </code>  
-<code> @ store.name :: 'articles'; group.name :: 'authors','members'; operation :: 'read','write' => result.acl := 'allow'; result.rule := 1"  </code>  
-<code> @ store.name :: 'articles'; group.name :: 'guests'; operation :: 'read' => result.acl := 'allow'; result.rule := 2"  </code>  
+<code> @ store.name :: 'articles'; group.name :: 'authors','members'; operation :: 'read','write' => result.check := 'allow'; result.rule := 1"  </code>  
+<code> @ store.name :: 'articles'; group.name :: 'guests'; operation :: 'read' => result.scheck := 'allow'; result.rule := 2"  </code>  
 The ruleset function is called for each single ressource in combination with the groups the user is member of and which has granted access to the owner group of the ressource.
 
